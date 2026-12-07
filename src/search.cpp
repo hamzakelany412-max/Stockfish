@@ -1044,6 +1044,8 @@ Value Search::Worker::search(
         Depth R = 7 + depth / 3 + std::clamp((ss->staticEval - beta) / 261, 0, ss->ply / 2)
                 - int(threadIdx & 1);
         R -= seekMate * R / 2;
+        if (pos.non_pawn_material(us) <= RookValue)
+            R -= 1;
         do_null_move(pos, ss);
 
         Value nullValue = -search<NonPV>(pos, ss + 1, -beta, -beta + 1, depth - R, false);
