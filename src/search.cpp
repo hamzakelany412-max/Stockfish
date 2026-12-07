@@ -1293,11 +1293,10 @@ moves_loop:  // When in check, search starts here
 
             if (value < singularBeta)
             {
-                int corrValAdj   = std::abs(correctionValue) / 201447;
-                int doubleMargin = -2 + 191 * PvNode - 161 * !ttCapture - corrValAdj
+                int doubleMargin = -2 + 191 * PvNode - 161 * !ttCapture
                                  - 383 * ttMoveHistory / 32768 - (ss->ply > rootDepth) * 37;
-                int tripleMargin = 70 + 267 * PvNode - 198 * !ttCapture + 79 * ss->ttPv - corrValAdj
-                                 - (ss->ply > rootDepth) * 42;
+                int tripleMargin =
+                  70 + 267 * PvNode - 198 * !ttCapture + 79 * ss->ttPv - (ss->ply > rootDepth) * 42;
 
                 extension =
                   1 + (value < singularBeta - doubleMargin) + (value < singularBeta - tripleMargin);
